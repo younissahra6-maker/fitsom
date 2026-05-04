@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitsom — Premium Supplements</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --white: #f8f8f5;
+  --accent: #c8f542;
+  --accent2: #a8d420;
+  --accent-glow: rgba(200,245,66,0.25);
+  --accent-soft: rgba(200,245,66,0.08);
+  --surface: #111111;
+  --surface2: #161616;
+  --border: #1e1e1e;
+  --border2: #2a2a2a;
+  --text: #f0f0ec;
+  --muted: #666;
+  --muted2: #444;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);color:var(--text);
+  font-family:'DM Sans',sans-serif;font-size:16px;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.35;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-40px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 var(--accent-glow);}50%{box-shadow:0 0 0 12px rgba(200,245,66,0);}}
+@keyframes dotBlink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+
+/* ── HEADER ── */
+header{
+  position:sticky;top:0;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 50px;height:72px;
+  background:rgba(8,8,8,0.94);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);transition:all 0.3s;
+}
+header.scrolled{height:62px;box-shadow:0 4px 40px rgba(0,0,0,0.7);}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none;}
+.logo-mark{
+  width:42px;height:42px;border-radius:10px;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:900;color:#000;
+  font-family:'Syne',sans-serif;letter-spacing:-1px;
+  transition:transform 0.3s;flex-shrink:0;overflow:hidden;
+}
+.logo-mark img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+.logo:hover .logo-mark{transform:rotate(-5deg) scale(1.05);}
+.logo-name{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:var(--white);letter-spacing:-0.5px;}
+.logo-name span{color:var(--accent);}
+
+nav{display:flex;gap:2px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:40px;padding:5px;}
+nav a{
+  color:#888;text-decoration:none;padding:7px 18px;border-radius:30px;
+  font-size:0.82rem;font-weight:600;cursor:pointer;
+  transition:all 0.25s;letter-spacing:0.3px;text-transform:uppercase;
+}
+nav a:hover{color:#fff;background:rgba(255,255,255,0.05);}
+nav a.active{background:var(--accent);color:#000;font-weight:700;}
+
+.hamburger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  background:none;border:1px solid var(--border2);padding:9px 11px;border-radius:10px;
+}
+.hamburger span{display:block;width:20px;height:2px;background:#ccc;transition:all 0.3s;border-radius:2px;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-nav{
+  display:none;position:fixed;top:62px;left:0;right:0;z-index:999;
+  background:rgba(10,10,10,0.98);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  flex-direction:column;padding:16px;gap:6px;
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{
+  color:#888;text-decoration:none;padding:12px 18px;border-radius:12px;
+  font-size:0.9rem;font-weight:600;cursor:pointer;
+  transition:all 0.2s;text-transform:uppercase;letter-spacing:0.5px;
+  border:1px solid transparent;
+}
+.mobile-nav a:hover{color:#fff;background:rgba(255,255,255,0.05);border-color:var(--border2);}
+.mobile-nav a.active{background:var(--accent);color:#000;border-color:var(--accent);}
+
+.header-cta{display:flex;align-items:center;gap:10px;}
+.wa-btn{
+  display:flex;align-items:center;gap:8px;
+  background:var(--accent);color:#000;
+  padding:10px 20px;border-radius:30px;
+  text-decoration:none;font-weight:700;font-size:0.82rem;
+  letter-spacing:0.3px;text-transform:uppercase;
+  transition:all 0.25s;animation:pulseGlow 3s infinite;
+  white-space:nowrap;
+}
+.wa-btn:hover{transform:scale(1.04);background:#d4f855;}
+
+/* ── HERO ── */
+.hero{
+  position:relative;padding:140px 50px 110px;
+  overflow:hidden;min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 60% 40%, rgba(200,245,66,0.06) 0%, transparent 70%),
+             radial-gradient(ellipse 40% 40% at 10% 80%, rgba(200,245,66,0.04) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,245,66,0.03) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(200,245,66,0.03) 1px, transparent 1px);
+  background-size:60px 60px;pointer-events:none;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 80%);
+}
+.hero-content{position:relative;z-index:1;max-width:760px;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent-soft);border:1px solid rgba(200,245,66,0.2);
+  padding:8px 18px;border-radius:40px;
+  font-size:0.78rem;color:var(--accent);font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp 0.6s ease both;
+}
+.hero-eyebrow .dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:dotBlink 1.5s infinite;}
+.hero h1{
+  font-family:'Syne',sans-serif;font-size:5.5rem;line-height:1.0;
+  font-weight:800;letter-spacing:-3px;margin-bottom:24px;
+  animation:fadeUp 0.75s ease 0.1s both;
+}
+.hero h1 .line2{display:block;color:var(--accent);}
+.hero p{
+  color:#777;font-size:1.1rem;max-width:460px;line-height:1.8;
+  margin-bottom:44px;animation:fadeUp 0.75s ease 0.2s both;
+}
+.hero-btns{display:flex;gap:14px;align-items:center;flex-wrap:wrap;animation:fadeUp 0.75s ease 0.3s both;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--accent);color:#000;
+  padding:14px 28px;border-radius:12px;
+  font-weight:700;font-size:0.9rem;letter-spacing:0.3px;
+  text-decoration:none;text-transform:uppercase;
+  transition:all 0.25s;box-shadow:0 8px 28px rgba(200,245,66,0.2);
+  cursor:pointer;border:none;position:relative;overflow:hidden;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(200,245,66,0.3);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:#ccc;
+  padding:14px 28px;border-radius:12px;
+  font-weight:600;font-size:0.9rem;
+  border:1px solid var(--border2);cursor:pointer;text-decoration:none;transition:all 0.25s;
+}
+.btn-ghost:hover{border-color:#555;color:#fff;background:rgba(255,255,255,0.04);}
+
+/* ── STATS ── */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin:0 50px;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;position:relative;
+}
+.stats-bar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.stat-item{padding:30px 20px;text-align:center;border-right:1px solid var(--border);transition:background 0.3s;}
+.stat-item:last-child{border-right:none;}
+.stat-item:hover{background:var(--surface2);}
+.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:4px;}
+.stat-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:500;}
+
+/* ── TICKER ── */
+.ticker-wrap{overflow:hidden;background:var(--accent);padding:11px 0;margin:50px 0 0;}
+.ticker-track{display:flex;width:max-content;animation:ticker 30s linear infinite;}
+.ticker-item{
+  display:flex;align-items:center;gap:16px;padding:0 32px;
+  font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;
+  color:#000;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;
+}
+.ticker-dot{width:5px;height:5px;background:#000;border-radius:50%;opacity:0.4;}
+
+/* ── FEATURES ── */
+.features-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin:50px 50px 0;border:1px solid var(--border);border-radius:20px;overflow:hidden;
+}
+.feature-item{padding:32px 28px;border-right:1px solid var(--border);transition:background 0.3s;display:flex;flex-direction:column;gap:12px;}
+.feature-item:last-child{border-right:none;}
+.feature-item:hover{background:var(--surface2);}
+.feature-icon{
+  font-size:1.4rem;width:44px;height:44px;
+  background:var(--accent-soft);border:1px solid rgba(200,245,66,0.2);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+}
+.feature-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;}
+.feature-sub{color:var(--muted);font-size:0.8rem;line-height:1.6;}
+
+/* ── SECTION HEADER ── */
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;padding:80px 50px 30px;}
+.section-label{
+  display:inline-block;background:var(--accent-soft);border:1px solid rgba(200,245,66,0.2);
+  color:var(--accent);padding:4px 12px;border-radius:20px;
+  font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:10px;
+}
+.section-header h2{font-family:'Syne',sans-serif;font-size:2.1rem;font-weight:800;letter-spacing:-0.8px;}
+.view-all{
+  display:flex;align-items:center;gap:8px;
+  color:var(--accent);font-weight:700;font-size:0.82rem;cursor:pointer;
+  background:var(--accent-soft);border:1px solid rgba(200,245,66,0.2);
+  padding:9px 20px;border-radius:30px;transition:all 0.25s;
+  letter-spacing:0.5px;text-transform:uppercase;white-space:nowrap;
+}
+.view-all:hover{background:rgba(200,245,66,0.15);}
+
+/* ── PRODUCT GRID ── */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:0 50px 70px;}
+
+/* ── PRODUCT CARD ── */
+.p-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;cursor:pointer;
+  transition:all 0.4s cubic-bezier(.22,1,.36,1);position:relative;
+}
+.p-card::after{
+  content:'';position:absolute;inset:0;border-radius:18px;
+  border:1px solid transparent;transition:border-color 0.35s;pointer-events:none;z-index:2;
+}
+.p-card:hover{transform:translateY(-9px);background:var(--surface2);box-shadow:0 24px 60px rgba(0,0,0,0.5);}
+.p-card:hover::after{border-color:rgba(200,245,66,0.3);}
+.card-img{height:230px;background:#fff;overflow:hidden;position:relative;}
+.card-img img{width:100%;height:100%;object-fit:contain;padding:20px;transition:transform 0.5s cubic-bezier(.22,1,.36,1);}
+.p-card:hover .card-img img{transform:scale(1.07);}
+.card-cat{
+  position:absolute;top:10px;left:10px;z-index:3;
+  background:var(--accent);color:#000;
+  font-size:0.65rem;font-weight:700;padding:4px 10px;border-radius:20px;
+  letter-spacing:1px;text-transform:uppercase;
+}
+.card-body{padding:16px 18px 18px;}
+.card-body h3{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:#eee;margin-bottom:6px;}
+.card-body p{font-size:0.75rem;color:var(--muted);margin-bottom:12px;line-height:1.5;}
+.card-order{
+  font-size:0.7rem;font-weight:700;color:var(--muted);
+  background:rgba(200,245,66,0.07);border:1px solid rgba(200,245,66,0.15);
+  padding:5px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;transition:all 0.25s;
+}
+.p-card:hover .card-order{background:var(--accent);color:#000;border-color:var(--accent);}
+
+/* ── PROMO ── */
+.promo-banner{
+  margin:20px 50px 0;
+  background:linear-gradient(135deg,#0d1a00,#0a1100);
+  border:1px solid rgba(200,245,66,0.18);
+  border-radius:22px;padding:44px 54px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:30px;overflow:hidden;position:relative;
+}
+.promo-banner::before{
+  content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;
+  background:radial-gradient(circle,rgba(200,245,66,0.1),transparent 65%);pointer-events:none;
+}
+.promo-text h3{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px;}
+.promo-text h3 span{color:var(--accent);}
+.promo-text p{color:#888;font-size:0.9rem;}
+
+/* ── DIVIDER ── */
+.divider{height:1px;margin:0 50px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+
+/* ── PRODUCTS LIST PAGE ── */
+.products-page{display:none;padding:60px 50px;}
+.products-page-header{margin-bottom:44px;}
+.products-page-header h1{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;letter-spacing:-1.5px;margin-bottom:6px;}
+.products-page-header h1 span{color:var(--accent);}
+.products-page-header p{color:var(--muted);font-size:1rem;}
+.back-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);
+  color:#999;padding:10px 20px;border-radius:30px;
+  cursor:pointer;font-size:0.82rem;font-weight:600;
+  transition:all 0.25s;margin-bottom:30px;
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.back-btn:hover{background:var(--accent);color:#000;border-color:var(--accent);}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:44px;}
+.filter-tab{
+  padding:9px 22px;border-radius:30px;border:1px solid var(--border2);
+  background:transparent;color:#888;font-size:0.78rem;font-weight:700;
+  cursor:pointer;transition:all 0.25s;text-transform:uppercase;letter-spacing:0.8px;
+}
+.filter-tab:hover{border-color:#555;color:#fff;}
+.filter-tab.active{background:var(--accent);color:#000;border-color:var(--accent);}
+
+/* ── PRODUCT DETAIL PAGE ── */
+.product-page{display:none;padding:60px 50px;}
+.product-box{
+  display:flex;gap:60px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:48px;overflow:hidden;position:relative;
+}
+.product-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,245,66,0.4),transparent);
+}
+.product-img-wrap{
+  flex-shrink:0;width:360px;height:360px;
+  background:#fff;border-radius:18px;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  animation:floatY 4.5s ease-in-out infinite;
+}
+.product-img-wrap img{width:100%;height:100%;object-fit:contain;padding:28px;}
+.product-info{flex:1;padding-top:6px;}
+.product-cat-tag{
+  display:inline-block;background:var(--accent-soft);border:1px solid rgba(200,245,66,0.2);
+  color:var(--accent);padding:5px 14px;border-radius:20px;
+  font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:16px;
+}
+.product-info h2{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-0.8px;margin-bottom:8px;}
+.product-tagline{color:var(--accent);font-size:0.9rem;font-weight:500;margin-bottom:18px;font-style:italic;}
+.product-desc{color:#777;line-height:1.9;margin-bottom:24px;font-size:0.95rem;}
+.product-specs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px;}
+.spec-tag{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  padding:7px 14px;border-radius:10px;font-size:0.77rem;color:#bbb;transition:border-color 0.25s;
+}
+.spec-tag:hover{border-color:rgba(200,245,66,0.3);}
+.spec-tag strong{color:#fff;font-weight:600;}
+.order-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#000;padding:15px 32px;border-radius:14px;
+  font-weight:700;font-size:0.95rem;text-decoration:none;
+  transition:all 0.25s;text-transform:uppercase;letter-spacing:0.5px;
+  box-shadow:0 8px 30px rgba(200,245,66,0.2);
+}
+.order-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(200,245,66,0.3);}
+.trust-row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+.trust-badge{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  padding:8px 14px;border-radius:10px;font-size:0.78rem;color:#888;transition:border-color 0.25s;
+}
+.trust-badge:hover{border-color:rgba(200,245,66,0.3);}
+
+/* ── CONTACT ── */
+#contact {
+  padding: 100px 50px;
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+}
+.contact-left {
+  flex: 1;
+  min-width: 0;
+}
+.contact-left h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 32px;
+}
+.contact-info-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.25s, background 0.25s;
+  font-size: 0.95rem;
+}
+.contact-info-card:hover {
+  border-color: rgba(200,245,66,0.25);
+  background: #161616;
+}
+.contact-info-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  width: 22px;
+  text-align: center;
+}
+.contact-map-wrap {
+  flex: 1.4;
+  min-width: 0;
+}
+.contact-map-wrap iframe {
+  width: 100%;
+  height: 420px;
+  border: none;
+  border-radius: 18px;
+  display: block;
+  border: 1px solid var(--border);
+}
+
+/* ── FOOTER ── */
+.footer-bottom{
+  background:var(--black);padding:44px 50px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--border);flex-wrap:wrap;gap:24px;
+}
+.footer-features{display:flex;gap:30px;flex-wrap:wrap;}
+.f-feat{display:flex;align-items:center;gap:12px;}
+.f-feat-icon{width:36px;height:36px;background:var(--accent-soft);border:1px solid rgba(200,245,66,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;}
+.f-feat-title{font-size:0.82rem;font-weight:700;margin-bottom:2px;}
+.f-feat-sub{font-size:0.72rem;color:var(--muted2);}
+.footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:14px;}
+.social-row{display:flex;gap:10px;}
+.social-row a{
+  width:44px;height:44px;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;text-decoration:none;
+}
+.social-row a:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-3px);}
+.social-row a svg{width:18px;height:18px;fill:#fff;transition:fill 0.3s;}
+.social-row a:hover svg{fill:#000;}
+.copyright{color:#333;font-size:0.75rem;}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ═══════════════════════════════
+   RESPONSIVE BREAKPOINTS
+═══════════════════════════════ */
+
+/* ── 1400px: Large desktops ── */
+@media(max-width:1400px){
+  .hero h1{font-size:5rem;}
+}
+
+/* ── 1200px: Medium desktops ── */
+@media(max-width:1200px){
+  .products-grid{grid-template-columns:repeat(3,1fr);}
+  .hero h1{font-size:4.5rem;}
+}
+
+/* ── 1024px: Tablets landscape ── */
+@media(max-width:1024px){
+  header{padding:0 28px;}
+  nav{display:none;}
+  .hamburger{display:flex;}
+
+  .hero{padding:110px 28px 90px;min-height:auto;}
+  .hero h1{font-size:4rem;letter-spacing:-2px;}
+
+  .stats-bar{margin-left:28px;margin-right:28px;}
+  .features-strip{margin:50px 28px 0;}
+
+  .products-grid{
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    padding:0 28px 60px;
+  }
+
+  .section-header{padding:60px 28px 24px;}
+  .divider{margin:0 28px;}
+
+  .promo-banner{margin-left:28px;margin-right:28px;}
+
+  #contact{padding:80px 28px;gap:40px;}
+  .contact-left h2{font-size:2rem;}
+
+  .footer-bottom{padding:36px 28px;}
+
+  .products-page{padding:44px 28px;}
+  .product-page{padding:44px 28px;}
+}
+
+/* ── 900px: Tablets portrait / small laptops ── */
+@media(max-width:900px){
+  .hero h1{font-size:3.4rem;letter-spacing:-1.5px;}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .features-strip{grid-template-columns:repeat(2,1fr);}
+  .feature-item{border-bottom:1px solid var(--border);}
+  .feature-item:nth-child(odd){border-right:1px solid var(--border);}
+  .feature-item:nth-child(even){border-right:none;}
+  .feature-item:nth-last-child(-n+2){border-bottom:none;}
+
+  .stats-bar{grid-template-columns:repeat(2,1fr);}
+  .stat-item{border-bottom:1px solid var(--border);}
+  .stat-item:nth-child(odd){border-right:1px solid var(--border);}
+  .stat-item:nth-child(even){border-right:none;}
+  .stat-item:nth-last-child(-n+2){border-bottom:none;}
+
+  .section-header h2{font-size:1.8rem;}
+}
+
+/* ── 767px: Mobile landscape / large phones ── */
+@media(max-width:767px){
+  header{padding:0 16px;height:62px;}
+  .wa-btn span{display:none;}
+  .wa-btn{padding:10px 14px;}
+
+  .hero{padding:88px 16px 70px;min-height:auto;}
+  .hero h1{font-size:2.8rem;letter-spacing:-1.5px;}
+  .hero p{font-size:0.95rem;max-width:100%;}
+  .hero-btns{gap:10px;}
+  .hero-eyebrow{font-size:0.7rem;padding:6px 14px;}
+
+  .btn-primary,.btn-ghost{padding:12px 20px;font-size:0.82rem;}
+
+  /* Stats: 2-col on mobile */
+  .stats-bar{
+    margin:0 16px;
+    grid-template-columns:1fr 1fr;
+  }
+  .stat-item{
+    padding:20px 14px;
+    border-right:none;
+    border-bottom:1px solid var(--border);
+  }
+  .stat-item:nth-child(odd){border-right:1px solid var(--border);}
+  .stat-item:nth-last-child(-n+2){border-bottom:none;}
+  .stat-num{font-size:1.6rem;}
+
+  /* Features: 2-col on mobile */
+  .features-strip{
+    grid-template-columns:1fr 1fr;
+    margin:20px 16px 0;
+  }
+  .feature-item{
+    border-right:none;
+    border-bottom:1px solid var(--border);
+    padding:22px 18px;
+    gap:8px;
+  }
+  .feature-item:nth-child(odd){border-right:1px solid var(--border);}
+  .feature-item:nth-child(even){border-right:none;}
+  .feature-item:nth-last-child(-n+2){border-bottom:none;}
+  .feature-title{font-size:0.82rem;}
+  .feature-sub{font-size:0.72rem;}
+  .feature-icon{width:36px;height:36px;font-size:1.1rem;}
+
+  /* Section headers */
+  .section-header{
+    padding:44px 16px 18px;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:flex-start;
+  }
+  .section-header h2{font-size:1.5rem;}
+  .view-all{padding:7px 14px;font-size:0.75rem;}
+
+  /* Product grid */
+  .products-grid{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding:0 16px 50px;
+  }
+  .card-img{height:160px;}
+  .card-body{padding:12px 14px 14px;}
+  .card-body h3{font-size:0.82rem;}
+  .card-body p{font-size:0.7rem;margin-bottom:8px;}
+
+  /* Promo */
+  .promo-banner{
+    margin:0 16px;
+    padding:28px 22px;
+    flex-direction:column;
+    gap:20px;
+    align-items:flex-start;
+  }
+  .promo-text h3{font-size:1.25rem;}
+
+  /* Divider */
+  .divider{margin:0 16px;}
+
+  /* Contact */
+  #contact{flex-direction:column;padding:55px 16px;gap:30px;}
+  .contact-left{width:100%;}
+  .contact-left h2{font-size:1.9rem;margin-bottom:20px;}
+  .contact-info-card{padding:16px 18px;font-size:0.88rem;}
+  .contact-map-wrap{width:100%;}
+  .contact-map-wrap iframe{height:260px;}
+
+  /* Footer */
+  .footer-bottom{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:28px 16px;
+    gap:20px;
+  }
+  .footer-features{flex-direction:column;gap:14px;}
+  .footer-right{align-items:flex-start;}
+
+  /* Products list page */
+  .products-page{padding:28px 16px;}
+  .products-page-header h1{font-size:2rem;}
+  .filter-tab{font-size:0.7rem;padding:7px 14px;}
+  .filter-tabs{gap:6px;}
+
+  /* Product detail page */
+  .product-page{padding:28px 16px;}
+  .product-box{
+    flex-direction:column;
+    padding:24px;
+    gap:24px;
+  }
+  .product-img-wrap{
+    width:100%;
+    height:220px;
+    animation:none;
+  }
+  .product-info h2{font-size:1.6rem;}
+  .product-desc{font-size:0.88rem;}
+  .order-btn{width:100%;justify-content:center;padding:14px 24px;}
+  .trust-row{gap:8px;}
+  .trust-badge{font-size:0.72rem;padding:6px 10px;}
+}
+
+/* ── 480px: Small phones ── */
+@media(max-width:480px){
+  .hero h1{font-size:2.2rem;letter-spacing:-1px;}
+  .hero p{font-size:0.88rem;}
+
+  /* Single column for very small screens */
+  .products-grid{grid-template-columns:1fr;}
+  .card-img{height:200px;}
+
+  .stats-bar{grid-template-columns:1fr 1fr;}
+
+  /* Feature strip single col */
+  .features-strip{grid-template-columns:1fr;}
+  .feature-item{border-right:none !important;border-bottom:1px solid var(--border);}
+  .feature-item:last-child{border-bottom:none;}
+
+  .section-header h2{font-size:1.35rem;}
+  .promo-text h3{font-size:1.1rem;}
+  .contact-left h2{font-size:1.6rem;}
+  .products-page-header h1{font-size:1.7rem;}
+  .product-info h2{font-size:1.4rem;}
+
+  /* Ticker slightly smaller */
+  .ticker-item{font-size:0.7rem;padding:0 20px;}
+}
+
+/* ── 360px: Very small phones ── */
+@media(max-width:360px){
+  header{padding:0 12px;}
+  .logo-name{font-size:1.05rem;}
+  .hero h1{font-size:1.9rem;}
+  .hero-btns{flex-direction:column;align-items:stretch;}
+  .btn-primary,.btn-ghost{justify-content:center;}
+  .stats-bar{grid-template-columns:1fr 1fr;}
+  .stat-num{font-size:1.3rem;}
+}
+</style>
+</head>
+<body>
+
+<header id="mainHeader">
+  <a class="logo" onclick="showHome()">
+    <div class="logo-mark">
+      <img src="https://saedhassan0.github.io/Fitsom-Essentials/Fitsom Images/Logo/Logo.jpeg"
+           onerror="this.style.display='none';this.parentElement.innerHTML='FS';" alt="Fitsom">
+    </div>
+    <div class="logo-name">FIT<span>SOM</span></div>
+  </a>
+
+  <nav id="mainNav">
+    <a onclick="showHome()" id="nav-home" class="active">Home</a>
+    <a onclick="showProductsPage('all')" id="nav-all">All Products</a>
+    <a onclick="showProductsPage('collagen')" id="nav-collagen">Collagen</a>
+    <a onclick="showProductsPage('sports')" id="nav-sports">Sports</a>
+    <a onclick="showProductsPage('vitamins')" id="nav-vitamins">Vitamins</a>
+    <a onclick="showProductsPage('minerals')" id="nav-minerals">Minerals</a>
+  </nav>
+
+  <div class="header-cta">
+    <a href="https://wa.me/2520638620172" target="_blank" class="wa-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a onclick="showHome();closeMobileNav()" id="mnav-home" class="active">Home</a>
+  <a onclick="showProductsPage('all');closeMobileNav()" id="mnav-all">All Products</a>
+  <a onclick="showProductsPage('collagen');closeMobileNav()" id="mnav-collagen">Collagen</a>
+  <a onclick="showProductsPage('sports');closeMobileNav()" id="mnav-sports">Sports</a>
+  <a onclick="showProductsPage('vitamins');closeMobileNav()" id="mnav-vitamins">Vitamins</a>
+  <a onclick="showProductsPage('minerals');closeMobileNav()" id="mnav-minerals">Minerals</a>
+</div>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="dot"></span>🇸🇴 Hargeisa, Somaliland</div>
+      <h1>Fuel Your<br><span class="line2">Potential.</span></h1>
+      <p>Science-backed supplements crafted for performance, recovery, and everyday wellness. Collagen, creatine, vitamins — all authentic.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showProductsPage('all')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Shop All Products
+        </button>
+        <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar reveal">
+    <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Products</div></div>
+    <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">Categories</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Authentic</div></div>
+    <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Support</div></div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item">Collagen<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Sports Supplements<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Vitamins<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Minerals<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Creatine<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Magnesium<span class="ticker-dot"></span></div>
+      <div class="ticker-item">L-Arginine<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Premium Quality<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Collagen<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Sports Supplements<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Vitamins<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Minerals<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Creatine<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Magnesium<span class="ticker-dot"></span></div>
+      <div class="ticker-item">L-Arginine<span class="ticker-dot"></span></div>
+      <div class="ticker-item">Premium Quality<span class="ticker-dot"></span></div>
+    </div>
+  </div>
+
+  <div class="features-strip reveal">
+    <div class="feature-item"><div class="feature-icon">✦</div><div class="feature-title">100% Authentic</div><div class="feature-sub">Sourced directly from trusted manufacturers and verified brands.</div></div>
+    <div class="feature-item"><div class="feature-icon">⚡</div><div class="feature-title">Fast Ordering</div><div class="feature-sub">One tap to order on WhatsApp — no complicated checkout process.</div></div>
+    <div class="feature-item"><div class="feature-icon">◎</div><div class="feature-title">Wide Selection</div><div class="feature-sub">50+ premium supplements across 8 categories for every goal.</div></div>
+    <div class="feature-item"><div class="feature-icon">◆</div><div class="feature-title">Expert Picks</div><div class="feature-sub">Curated range of top brands trusted by athletes worldwide.</div></div>
+  </div>
+
+  <div class="divider" style="margin-top:60px;"></div>
+  <div class="section-header reveal"><div><div class="section-label">Category</div><h2>Collagen</h2></div><a class="view-all" onclick="showProductsPage('collagen')">View All →</a></div>
+  <div class="products-grid" id="home-collagen"></div>
+
+  <div class="promo-banner reveal">
+    <div class="promo-text">
+      <h3>Need help choosing? <span>We've got you.</span></h3>
+      <p>Message us on WhatsApp and our team will guide you to the perfect product.</p>
+    </div>
+    <a href="https://wa.me/2520638620172" target="_blank" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-header reveal"><div><div class="section-label">Category</div><h2>Sports Supplements</h2></div><a class="view-all" onclick="showProductsPage('sports')">View All →</a></div>
+  <div class="products-grid" id="home-sports"></div>
+
+  <div class="divider"></div>
+  <div class="section-header reveal"><div><div class="section-label">Category</div><h2>Vitamins</h2></div><a class="view-all" onclick="showProductsPage('vitamins')">View All →</a></div>
+  <div class="products-grid" id="home-vitamins"></div>
+
+  <div class="divider"></div>
+  <div class="section-header reveal"><div><div class="section-label">Category</div><h2>Minerals</h2></div><a class="view-all" onclick="showProductsPage('minerals')">View All →</a></div>
+  <div class="products-grid" id="home-minerals"></div>
+
+  <div class="divider"></div>
+
+  <section id="contact">
+    <div class="contact-left reveal">
+      <h2>Contact Us</h2>
+      <a href="mailto:info@fitsomessentials.com" class="contact-info-card">
+        <span class="contact-info-icon">✉️</span>
+        <span>info@fitsomessentials.com</span>
+      </a>
+      <a href="tel:+2520638620172" class="contact-info-card">
+        <span class="contact-info-icon">📞</span>
+        <span>(+252) 063 8620172</span>
+      </a>
+      <div class="contact-info-card" style="cursor:default;">
+        <span class="contact-info-icon">📍</span>
+        <span>Hargeisa, Somaliland</span>
+      </div>
+    </div>
+    <div class="contact-map-wrap reveal">
+      <iframe loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=44.01656%2C9.54782%2C44.05656%2C9.57782&layer=mapnik&marker=9.562820105157531%2C44.03656380926936"
+        title="Fitsom — Hargeisa, Somaliland"></iframe>
+    </div>
+  </section>
+
+  <div class="footer-bottom">
+    <div>
+      <div class="footer-features">
+        <div class="f-feat"><div class="f-feat-icon">✅</div><div><div class="f-feat-title">100% Authentic</div><div class="f-feat-sub">Verified products</div></div></div>
+        <div class="f-feat"><div class="f-feat-icon">🔒</div><div><div class="f-feat-title">Secure Orders</div><div class="f-feat-sub">Via WhatsApp</div></div></div>
+        <div class="f-feat"><div class="f-feat-icon">🎧</div><div><div class="f-feat-title">24/7 Support</div><div class="f-feat-sub">Always available</div></div></div>
+      </div>
+      <div class="copyright" style="margin-top:16px;">© 2025 Fitsom Essentials. All rights reserved.</div>
+    </div>
+    <div class="footer-right">
+      <div class="social-row">
+        <a href="https://www.instagram.com/fitsom_essentials?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="https://www.tiktok.com/@fitsom_essentials?is_from_webapp=1&sender_device=pc" target="_blank" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/p/FitSom-Essentials-61566164657053/" target="_blank" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="copyright">Premium Supplements Store</div>
+    </div>
+  </div>
+</div><!-- end homePage -->
+
+<!-- PRODUCTS LIST PAGE -->
+<div class="products-page" id="productsPage">
+  <button class="back-btn" onclick="showHome()">← Back to Home</button>
+  <div class="products-page-header">
+    <h1 id="productsPageTitle">All <span>Products</span></h1>
+    <p id="productsPageSubtitle">Browse our full catalog of premium supplements</p>
+  </div>
+  <div class="filter-tabs" id="filterTabs"></div>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- PRODUCT DETAIL PAGE -->
+<div class="product-page" id="productPage">
+  <button class="back-btn" onclick="goBack()">← Back</button>
+  <div class="product-box">
+    <div class="product-img-wrap"><img id="pImg" alt="Product"></div>
+    <div class="product-info">
+      <div class="product-cat-tag" id="pCat"></div>
+      <h2 id="pTitle"></h2>
+      <div class="product-tagline" id="pTagline"></div>
+      <p class="product-desc" id="pDesc"></p>
+      <div class="product-specs" id="pSpecs"></div>
+      <a id="orderBtn" class="order-btn" target="_blank" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order 
+      </a>
+      <div class="trust-row">
+        <div class="trust-badge">✅ Genuine product</div>
+        <div class="trust-badge">🚚 Fast delivery</div>
+        <div class="trust-badge">💬 24/7 support</div>
+        <div class="trust-badge">↩️ Easy returns</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = '2520638620172';
+
+const IMAGES = {
+  c1:'images/co3.jpeg', c2:'images/co2.jpeg', c3:'images/co7.jpeg', c4:'images/co4.jpeg',
+  c5:'images/co1.jpeg', c6:'images/co6.jpeg', c7:'images/co5.jpeg', c8:'images/co8.jpeg',
+  s1:'images/c4.jpeg',  s2:'images/i100.jpeg',  s3:'images/sm.jpeg',  s4:'images/c100.jpeg',
+  s5:'images/cs.jpeg',  s6:'images/cm.jfif',  s7:'images/l2.jpeg',  s8:'images/l1.jpeg',
+  s9:'images/wp.jpeg',  s10:'images/bcaa.jpeg', s11:'images/hm.jpeg', s12:'images/ec.jpeg',
+  s13:'images/mt.jpeg',
+  v1:'images/gc.jpeg',  v2:'images/vd3k2.jpeg',  v3:'images/b12.jpeg',  v4:'images/b1.jpeg',
+  v5:'images/bc.jpeg',  v6:'images/e200.jpeg',  v7:'images/va.jpeg',  v8:'images/mk7.jpeg',
+  v9:'images/vd.jpeg',  v10:'images/ni1.jpeg', v11:'images/b2.jpeg', v12:'images/b6.jpeg',
+  v13:'images/vd31.jpeg', v14:'images/vd32.jpeg', v15:'images/vk.jpeg', v16:'images/ni2.jpeg',
+  m1:'images/m1.jpeg',  m2:'images/m2.jpeg',  m3:'images/m3.jpeg',  m4:'images/m4.jpeg',
+  m5:'images/m5.jpeg',  m6:'images/m6.jpeg',  m7:'images/m7.jpeg',  m8:'images/m8.jpeg',
+  m9:'images/m9.jpeg',  m10:'images/m10.jpeg', m11:'images/m11.jpeg', m12:'images/ca2.jpeg',
+};
+
+const products = [
+  /* ══ COLLAGEN ══ */
+  {cat:'collagen',catLabel:'Collagen',name:'Hydrolyzed Collagen',tagline:'Rebuild from within — skin, joints, and connective tissue, all at once.',desc:'Your body produces less collagen with every passing year — and the effects show. Hydrolyzed Collagen Peptides Type I & III deliver the exact building blocks your body needs to replenish what time takes away. Each serving is broken down into small, rapidly absorbed peptides that travel directly into the bloodstream, reaching the skin, cartilage, and tendons where they\'re needed most. Whether your goal is firmer skin, more flexible joints, or a stronger gut lining, this is the foundational supplement that makes it all possible.',img:IMAGES.c1,specs:[{l:'Type',v:'Type I & III'},{l:'Form',v:'Peptide Powder'},{l:'Source',v:'Grass-Fed Bovine'},{l:'Best For',v:'Skin, Hair, Joints'}]},
+  {cat:'collagen',catLabel:'Collagen',name:"Earth's Creation Collagen",tagline:'Beauty and gut health, united in one daily formula.',desc:"Earth's Creation Collagen with Probiotic is more than a beauty supplement — it's a whole-body wellness formula. It combines premium hydrolyzed collagen peptides with a live-culture probiotic blend, addressing two of the most overlooked pillars of long-term vitality: structural protein replenishment and digestive health. When your gut is healthy, nutrients are absorbed more efficiently — meaning the collagen you take actually works. The result is radiant skin, stronger nails, and a microbiome that functions the way it should.",img:IMAGES.c2,specs:[{l:'Formula',v:'Collagen + Probiotic'},{l:'Form',v:'Capsules/Powder'},{l:'Key Benefit',v:'Beauty & Gut Health'},{l:'Flavour',v:'Natural'}]},
+  {cat:'collagen',catLabel:'Collagen',name:'Super Collagen (NeoCell)',tagline:"NeoCell's most complete collagen — three types, one powerhouse formula.",desc:'NeoCell has been a trusted name in collagen science for decades, and Super Collagen is their flagship formula for good reason. Delivering 6,000mg of clinically studied Types 1, 2, and 3 collagen peptides per serving, it addresses skin elasticity, joint cushioning, and bone matrix support simultaneously. Type 2 collagen, rarely found in standard supplements, specifically targets cartilage — making this the preferred choice for anyone managing joint discomfort or looking to stay active longer. This is not just a beauty product. It is comprehensive structural support.',img:IMAGES.c3,specs:[{l:'Types',v:'Type 1, 2 & 3'},{l:'Collagen/Serving',v:'6,000 mg'},{l:'Brand',v:'NeoCell'},{l:'Form',v:'Tablets / Powder'}]},
+  {cat:'collagen',catLabel:'Collagen',name:'NaturesPlus Collagen',tagline:'Whole-food collagen enriched with Vitamin C and hyaluronic acid.',desc:'NaturesPlus takes a holistic approach to collagen supplementation. Rather than providing collagen peptides alone, this formula is paired with Vitamin C — which is essential for your body to actually synthesize collagen — and hyaluronic acid, which binds moisture deep within the skin for lasting plumpness and hydration. The result is a synergistic formula that not only supplies the raw materials for collagen production but also creates the ideal conditions for maximum skin-renewing effect. Non-GMO and crafted from high-purity, whole-food sources.',img:IMAGES.c4,specs:[{l:'Added Nutrients',v:'Vit C + Hyaluronic Acid'},{l:'Form',v:'Capsules'},{l:'Collagen Source',v:'Multi-source'},{l:'Certification',v:'Non-GMO'}]},
+  {cat:'collagen',catLabel:'Collagen',name:'Grassfed Collagen Peptides',tagline:'100% pasture-raised. Zero compromises on purity or conscience.',desc:'Not all collagen is created equal. This premium formula is sourced exclusively from 100% pasture-raised, grass-fed bovine — animals raised without added hormones, antibiotics, or GMO feed. The result is a cleaner, more nutritionally complete collagen peptide profile that mirrors what your body actually uses. Third-party tested for heavy metals and contaminants, this is the choice for health-conscious individuals who demand transparency in every scoop. Mixes instantly in water, coffee, or smoothies with no clumping and virtually no taste.',img:IMAGES.c5,specs:[{l:'Source',v:'100% Grass-Fed Bovine'},{l:'GMO Status',v:'Non-GMO'},{l:'Hormones',v:'None Added'},{l:'Form',v:'Powder'}]},
+  {cat:'collagen',catLabel:'Collagen',name:'Youtheory Collagen',tagline:'Multi-collagen peptides with essential co-factors for accelerated results.',desc:'Youtheory Collagen goes beyond standard supplementation by combining a concentrated matrix of Types I, II, and III hydrolyzed collagen with the co-factors required for your body to actually use them. This matters because collagen synthesis is a complex biological process — and without the right supporting nutrients, even high doses of collagen may not deliver their full potential. Youtheory fills that gap with a precisely engineered formula designed for people who want to see real, measurable results: firmer skin, smoother joint movement, and faster recovery from physical activity.',img:IMAGES.c6,specs:[{l:'Formula',v:'Multi-Collagen + Co-factors'},{l:'Collagen Types',v:'I, II & III'},{l:'Absorption',v:'Hydrolysed Peptides'},{l:'Best For',v:'Anti-Aging & Recovery'}]},
+  {cat:'collagen',catLabel:'Collagen',name:'Youtheory Collagen (Type 2)',tagline:'Marine-sourced Type I collagen — up to 1.5× more bioavailable than bovine.',desc:'Marine collagen represents the gold standard in bioavailability. Derived from wild-caught deep-sea fish, this Type I collagen has a molecular structure that is smaller and more similar to human collagen than bovine alternatives — allowing it to be absorbed into the bloodstream up to 1.5 times more efficiently. The benefits translate directly to visible outcomes: noticeably firmer skin, reduced fine lines, stronger hair strands, and improved nail resilience. For those who want their collagen supplement to actually work as fast as possible, marine collagen is the superior choice.',img:IMAGES.c7,specs:[{l:'Source',v:'Wild-Caught Fish'},{l:'Type',v:'Type I'},{l:'Bioavailability',v:'1.5× vs Bovine'},{l:'Best For',v:'Skin & Hair'}]},
+  {cat:'collagen',catLabel:'Collagen',name:'Youtheory Collagen (Type 3)',tagline:'Premium collagen beauty blend with biotin, Vitamin C, and hyaluronic acid.',desc:'This is the all-in-one formula for anyone serious about beauty from the inside out. Providing 5,000mg of collagen peptides per serving alongside biotin for keratin production, Vitamin C for collagen synthesis activation, and hyaluronic acid for deep skin hydration, it covers every dimension of healthy skin, hair, and nails in a single daily serving. Whether you\'re looking to address visible signs of ageing, strengthen brittle nails, or support hair growth through nutritional means, this comprehensive beauty formula is formulated to deliver on every front.',img:IMAGES.c8,specs:[{l:'Added Nutrients',v:'Biotin + Vit C + HA'},{l:'Form',v:'Powder / Capsules'},{l:'Collagen/Serving',v:'5,000 mg'},{l:'Best For',v:'Beauty & Wellness'}]},
+
+  /* ══ SPORTS ══ */
+  {cat:'sports',catLabel:'Sports',name:'C4 Pre Workout',tagline:"America's #1 pre-workout — explosive energy, sharp focus, every session.",desc:"There's a reason C4 by Cellucor is the best-selling pre-workout in the world — it works. Formulated with a precise combination of caffeine for energy, beta-alanine for muscular endurance, and creatine nitrate for enhanced pump and power output, C4 delivers a complete pre-training experience without the crash. Whether you train early in the morning or late at night, C4 gives your body and mind the ignition they need to push past the limits of ordinary effort. Take it 30 minutes before training and feel the difference from your very first rep.",img:IMAGES.s1,specs:[{l:'Key Ingredients',v:'Caffeine, Beta-Alanine, Creatine Nitrate'},{l:'Caffeine',v:'150–200 mg'},{l:'Form',v:'Powder'},{l:'Flavours',v:'Multiple'}]},
+  {cat:'sports',catLabel:'Sports',name:'ISO100 2.3KG',tagline:'Hydrolysed whey isolate — the fastest, leanest protein available.',desc:"ISO100 by Dymatize is the choice of serious athletes who refuse to compromise. Using a multi-step hydrolysis process, the whey protein is broken into ultra-small peptides that bypass normal digestion and flood the muscles with amino acids within minutes of consumption. With less than 1g of fat and less than 1g of sugar per serving, ISO100 provides 25g of pure, fast-acting protein in the leanest possible format. Available in a 2.3kg format that delivers exceptional value, it's the ideal post-workout protein for anyone focused on lean muscle gain, rapid recovery, and body composition.",img:IMAGES.s2,specs:[{l:'Protein Type',v:'Hydrolysed Whey Isolate'},{l:'Protein/Serving',v:'~25 g'},{l:'Fat',v:'<1 g per serving'},{l:'Size',v:'2.3 kg'}]},
+  {cat:'sports',catLabel:'Sports',name:'Serious Mass',tagline:'Maximum calories. Maximum protein. Maximum growth.',desc:"For hardgainers and high-volume athletes, nutrition is the limiting factor — and Serious Mass by Optimum Nutrition solves it definitively. Each serving delivers over 1,250 calories, 50g of blended protein, and over 250g of complex carbohydrates to fuel muscle glycogen replenishment and continuous growth. Unlike budget mass gainers filled with simple sugars, Serious Mass uses a thoughtfully constructed carbohydrate matrix designed to sustain energy levels and support genuine lean mass gains. This is the supplement for individuals who train hard, recover hard, and need serious nutritional support to match.",img:IMAGES.s3,specs:[{l:'Calories/Serving',v:'1,250+ kcal'},{l:'Protein/Serving',v:'50 g'},{l:'Carbs/Serving',v:'250 g'},{l:'Size',v:'5.4 kg'}]},
+  {cat:'sports',catLabel:'Sports',name:'Creatine 300G',tagline:'Pure creatine monohydrate — the most researched performance supplement on earth.',desc:'Creatine monohydrate has over 500 clinical studies confirming its effectiveness, making it the single most evidence-backed performance supplement in existence. This pharmaceutical-grade formula provides a full 5g serving of pure creatine monohydrate — no fillers, no proprietary blends, no additives. It saturates the phosphocreatine system in muscle tissue, directly increasing your capacity for explosive strength, power output, and high-intensity endurance. The result is more weight lifted, more reps completed, and significantly faster recovery between sets. Simple. Proven. Essential.',img:IMAGES.s4,specs:[{l:'Type',v:'Creatine Monohydrate'},{l:'Serving',v:'5 g'},{l:'Size',v:'300 g'},{l:'Purity',v:'Pharmaceutical Grade'}]},
+  {cat:'sports',catLabel:'Sports',name:'Creatine Monohydrate',tagline:'Clinically proven strength and power gains — no loading phase required.',desc:'This is creatine supplementation at its most straightforward and effective. Each 5g serving of pharmaceutical-grade creatine monohydrate delivers the full clinical dose used across hundreds of peer-reviewed studies. Regular daily supplementation saturates muscle creatine stores within 28 days, measurably increasing maximum strength, explosive power, and anaerobic capacity. Unlike newer and more expensive forms of creatine, monohydrate has the most extensive evidence base and continues to outperform alternatives in independent comparative research. This is the one supplement no serious athlete should be without.',img:IMAGES.s5,specs:[{l:'Form',v:'Monohydrate Powder'},{l:'Serving',v:'5 g'},{l:'Research',v:'500+ clinical studies'},{l:'Best For',v:'Strength & Size'}]},
+  {cat:'sports',catLabel:'Sports',name:'Micronized Creatine',tagline:'Twenty times finer. Dramatically faster to dissolve and absorb.',desc:'Micronized Creatine takes the proven science of creatine monohydrate and engineers it for superior practical performance. By reducing particle size to approximately 1/20th of standard creatine, each serving dissolves completely and instantly in liquid — no gritty texture, no settling at the bottom of the glass. This finer particle structure also translates to improved absorption at the intestinal level and significantly reduced gastrointestinal discomfort — a common complaint with standard creatine. For individuals who have experienced digestive issues with regular creatine, micronized is the definitive solution.',img:IMAGES.s6,specs:[{l:'Type',v:'Micronised Monohydrate'},{l:'Particle Size',v:'20× Finer'},{l:'Serving',v:'5 g'},{l:'Solubility',v:'Superior'}]},
+  {cat:'sports',catLabel:'Sports',name:'L-Arginine 500MG',tagline:'The nitric oxide precursor that drives blood flow, pumps, and endurance.',desc:'L-Arginine is the primary dietary amino acid your body uses to produce nitric oxide — the molecule responsible for vasodilation, the widening of blood vessels during exercise. Greater vasodilation means more oxygenated blood reaching working muscles, more efficient nutrient delivery, and the kind of full, powerful muscle pumps that indicate you\'re training at maximum capacity. Each 500mg capsule provides a foundation dose of pure L-Arginine, ideal for individuals starting with nitric oxide supplementation or stacking it within a broader pre-workout regimen.',img:IMAGES.s7,specs:[{l:'Dose',v:'500 mg per capsule'},{l:'Form',v:'Capsules'},{l:'Function',v:'Nitric Oxide Precursor'},{l:'Best For',v:'Pumps & Endurance'}]},
+  {cat:'sports',catLabel:'Sports',name:'L-Arginine 1000MG',tagline:'Double-strength nitric oxide support — built for serious performance demands.',desc:'L-Arginine 1000MG is designed for athletes who train at intensities where standard doses simply are not enough. Each capsule delivers a full gram of pharmaceutical-grade L-Arginine, providing a robust nitric oxide precursor dose that supports maximum vasodilation, sustained muscular endurance, and powerful training-session pumps. At this dosage, L-Arginine also supports cardiovascular health by promoting healthy endothelial function and arterial flexibility. Whether used as a standalone supplement or layered into an advanced pre-workout stack, this is the choice for athletes who demand maximum vascular performance.',img:IMAGES.s8,specs:[{l:'Dose',v:'1,000 mg per capsule'},{l:'Form',v:'Capsules'},{l:'Function',v:'Nitric Oxide Precursor'},{l:'Best For',v:'Serious Athletes'}]},
+  {cat:'sports',catLabel:'Sports',name:'Whey Protein Gold Standard',tagline:"The world's best-selling whey protein — trusted by athletes in over 90 countries.",desc:"Optimum Nutrition's Gold Standard 100% Whey has held its position as the world's best-selling protein powder for over a decade — because it consistently delivers. Each serving provides 24g of protein from a blend of whey isolate and whey concentrate, along with 5.5g of naturally occurring BCAAs and 4g of glutamine precursors to support muscle protein synthesis and post-workout recovery. With low fat, low sugar, and an exceptional amino acid profile, Gold Standard is the benchmark against which all other proteins are measured. This is not a compromise — it is the standard.",img:IMAGES.s9,specs:[{l:'Protein/Serving',v:'24 g'},{l:'Type',v:'Whey Isolate + Concentrate'},{l:'BCAA/Serving',v:'5.5 g'},{l:'Best For',v:'Muscle Building & Recovery'}]},
+  {cat:'sports',catLabel:'Sports',name:'BCAA 2:1:1',tagline:'Essential amino acids in the clinically validated ratio — fuel recovery, fight fatigue.',desc:'Branch-Chain Amino Acids — leucine, isoleucine, and valine — are the three essential amino acids that muscle tissue draws on most heavily during intense exercise. The 2:1:1 ratio (two parts leucine to one part each of isoleucine and valine) is the exact proportion supported by decades of sports nutrition research as optimal for muscle protein synthesis activation and recovery. Each serving delivers 7g of BCAAs to combat exercise-induced muscle breakdown, reduce delayed-onset muscle soreness, and help maintain lean muscle mass during calorie-restricted phases. Take intra-workout for best results.',img:IMAGES.s10,specs:[{l:'Ratio',v:'2:1:1 (L:I:V)'},{l:'BCAA/Serving',v:'7 g'},{l:'Form',v:'Powder'},{l:'Best For',v:'Recovery & Endurance'}]},
+  {cat:'sports',catLabel:'Sports',name:'Hyperbolic Mass',tagline:'Advanced mass gainer engineered for athletes who train beyond ordinary limits.',desc:"Hyperbolic Mass is a high-performance calorie and nutrient matrix designed for athletes engaged in intense, high-volume training programmes that demand extraordinary nutritional support. Unlike basic mass gainers, Hyperbolic Mass delivers a sophisticated blend of fast and slow-digesting proteins to support muscle protein synthesis across multiple hours post-training, combined with complex carbohydrates to replenish muscle glycogen and sustain anabolic conditions. Enhanced with creatine, glutamine, and essential micronutrients, it's a complete post-workout recovery and growth solution for those who refuse to leave gains on the table.",img:IMAGES.s11,specs:[{l:'Protein Blend',v:'Fast + Slow Digesting'},{l:'Carbohydrates',v:'Complex Matrix'},{l:'Added Nutrients',v:'Creatine + Glutamine'},{l:'Best For',v:'Mass Gain & Recovery'}]},
+  {cat:'sports',catLabel:'Sports',name:'Pre-Workout Extreme',tagline:'Maximum-strength pre-workout — no limits, no ceiling, no compromise.',desc:'Pre-Workout Extreme is engineered for individuals who operate at the highest levels of physical training and demand a supplement that matches their intensity. With 300mg of caffeine for extreme energy, 6g of citrulline malate for unparalleled muscle pumps, 3.2g of beta-alanine for sustained muscular endurance, and a nootropic complex for razor-sharp mental focus, this formula leaves nothing on the table. Each ingredient is dosed at clinically effective levels — not proprietary blend minimums — because real results require real doses. If your current pre-workout is no longer cutting through, this is the upgrade.',img:IMAGES.s12,specs:[{l:'Caffeine',v:'300 mg'},{l:'Citrulline Malate',v:'6 g'},{l:'Beta-Alanine',v:'3.2 g'},{l:'Best For',v:'Elite Performance'}]},
+  {cat:'sports',catLabel:'Sports',name:'Mass Gainer 5KG',tagline:'Calorie-dense. Protein-rich. Everything your body needs to grow.',desc:'Gaining quality muscle mass requires a sustained caloric surplus — and achieving that through food alone is a daily challenge for most people. Mass Gainer 5KG resolves that problem efficiently, providing 700+ calories, 50g of blended protein, and 100g of complex carbohydrates in every serving. The protein blend combines fast-acting whey with slower-digesting casein to maintain a positive nitrogen balance for hours after each shake. Available in a 5KG format that delivers outstanding value, this is the practical, effective nutritional solution for anyone committed to building serious size.',img:IMAGES.s13,specs:[{l:'Calories/Serving',v:'700+ kcal'},{l:'Protein/Serving',v:'50 g'},{l:'Carbs/Serving',v:'100 g'},{l:'Size',v:'5 kg'}]},
+
+  /* ══ VITAMINS ══ */
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin C',tagline:'Your body\'s front-line defence — immune protection and antioxidant power, daily.',desc:'Vitamin C is one of the most essential micronutrients in human health, and one of the most commonly depleted in modern diets. As both a potent antioxidant and a critical co-factor for collagen synthesis, it plays a role in virtually every system in the body — from immune cell activity and wound healing to iron absorption and cardiovascular protection. Each high-dose 1,000mg tablet provides a clinically meaningful daily serving that maintains plasma Vitamin C at optimal levels, reducing oxidative stress, supporting immune resilience, and helping your skin produce the collagen it needs to stay firm and youthful.',img:IMAGES.v1,specs:[{l:'Dose',v:'1,000 mg'},{l:'Form',v:'Tablets'},{l:'Function',v:'Antioxidant + Immune'},{l:'Absorption',v:'High Bioavailability'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin D3 + K2',tagline:'The essential sunshine duo — stronger bones, better immunity, healthier heart.',desc:"Vitamin D3 and K2 are one of nutrition science's most important synergistic pairings. D3 dramatically increases calcium absorption from the gut — but without K2, that calcium has no direction. Vitamin K2 in its most bioactive MK-7 form activates matrix proteins that guide calcium precisely to bones and teeth, while simultaneously preventing it from depositing in arteries and soft tissue. Together, these two fat-soluble vitamins support bone mineral density, regulate immune function, maintain cardiovascular health, and modulate hundreds of genes involved in inflammation. If you take only one combined supplement, make it this one.",img:IMAGES.v2,specs:[{l:'D3 Dose',v:'5,000 IU'},{l:'K2 Form',v:'MK-7 (Most Active)'},{l:'Carrier',v:'MCT Oil for Absorption'},{l:'Best For',v:'Bones & Immunity'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin B-12',tagline:'Mental clarity, sustained energy, and nervous system health — all from one nutrient.',desc:"Vitamin B12 is indispensable for neurological function, red blood cell formation, and cellular energy production — yet deficiency is far more common than most people realise, particularly among those who consume less meat, take acid-suppressing medications, or are over 50. This formula uses methylcobalamin, the active, body-ready form of B12 that does not require liver conversion and is retained in tissue more effectively than cyanocobalamin. Delivered in sublingual or tablet form for immediate bioavailability, it supports brain health, reduces fatigue, improves mood, and helps maintain the myelin sheaths that protect nerve fibres.",img:IMAGES.v3,specs:[{l:'Form',v:'Methylcobalamin'},{l:'Dose',v:'1,000–2,500 mcg'},{l:'Delivery',v:'Sublingual or Tablet'},{l:'Best For',v:'Energy & Brain Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin B-1 (Thiamine)',tagline:'The metabolic catalyst — convert carbohydrates into clean, lasting energy.',desc:'Thiamine, or Vitamin B1, is the essential co-enzyme that sits at the gateway of carbohydrate metabolism. Without adequate thiamine, the body cannot efficiently convert dietary glucose into ATP — the cellular currency of energy. Deficiency, even at subclinical levels, manifests as persistent fatigue, mental fog, and reduced physical stamina. This supplement provides a pure, bioavailable form of thiamine that supports energy production at the cellular level, promotes healthy nerve signalling, and helps protect against the neurological effects of metabolic stress. Essential for high-carbohydrate athletes and individuals with high energy demands.',img:IMAGES.v4,specs:[{l:'Nutrient',v:'Thiamine (B1)'},{l:'Form',v:'Tablets'},{l:'Function',v:'Energy Metabolism'},{l:'Best For',v:'Energy & Nerve Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin B-Complex',tagline:'All eight B-vitamins in one formula — complete metabolic and neurological support.',desc:'The B-vitamins do not work in isolation. Each of the eight essential B-vitamins — thiamine, riboflavin, niacin, pantothenic acid, B6, biotin, folate, and B12 — plays a distinct and interdependent role in energy metabolism, neurotransmitter synthesis, and DNA repair. Taking them together, as nature intended, ensures synergistic function and prevents the imbalances that can occur when individual B-vitamins are supplemented in isolation. This comprehensive B-Complex formula is dosed at meaningful therapeutic levels to combat fatigue, support mental clarity, reduce stress hormone activity, and maintain the nervous system at peak function.',img:IMAGES.v5,specs:[{l:'Includes',v:'B1, B2, B3, B5, B6, B7, B9, B12'},{l:'Form',v:'Tablets'},{l:'Best For',v:'Energy & Metabolism'},{l:'Dose',v:'Once Daily'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin E 200IU',tagline:'Nature\'s most powerful fat-soluble antioxidant — protect every cell in your body.',desc:"Vitamin E is the body's primary fat-soluble antioxidant, residing within cell membranes to intercept and neutralise free radicals before they can cause oxidative damage to lipids, proteins, and DNA. As one of the few antioxidants that can protect the fatty acid components of cell membranes, its role in maintaining cardiovascular health, immune function, and skin integrity is unmatched. This formula uses d-alpha-tocopherol, the natural form of Vitamin E with significantly higher bioavailability and biological activity than the synthetic dl-alpha form. An essential daily supplement for anyone exposed to environmental pollutants, UV radiation, or oxidative stress.",img:IMAGES.v6,specs:[{l:'Form',v:'d-alpha-Tocopherol (Natural)'},{l:'Dose',v:'200 IU'},{l:'Solubility',v:'Fat-Soluble'},{l:'Best For',v:'Antioxidant & Skin'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin A',tagline:'Vision, immunity, and cellular renewal — powered by the original growth vitamin.',desc:'Vitamin A is one of the four essential fat-soluble vitamins and plays a foundational role across multiple physiological systems. In the eye, retinol is converted into rhodopsin — the photopigment that enables low-light vision. In the immune system, Vitamin A regulates the differentiation of immune cells and maintains the integrity of mucosal barriers that prevent pathogen entry. In the skin and epithelia, it drives cellular turnover and collagen synthesis. This supplement provides retinyl palmitate, a stable and highly bioavailable form of pre-formed Vitamin A, ideal for individuals at risk of deficiency or those with increased physiological demands.',img:IMAGES.v7,specs:[{l:'Form',v:'Retinyl Palmitate'},{l:'Dose',v:'10,000 IU'},{l:'Solubility',v:'Fat-Soluble'},{l:'Best For',v:'Vision & Immune Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin K2 (MK-7)',tagline:'Direct calcium to bones, not arteries — protect both skeletal and cardiovascular health.',desc:"Vitamin K2 is one of the most important and most underappreciated vitamins in modern nutrition. Its primary function is the activation of two critical proteins: osteocalcin, which binds calcium into the bone matrix, and matrix Gla-protein, which prevents calcium from accumulating in arterial walls. In its MK-7 form — derived from the Japanese fermented food natto — K2 has a half-life of over 72 hours, providing sustained activation of these proteins throughout the day from a single dose. For individuals taking Vitamin D3, K2 is not optional — it is the essential partner that ensures calcium is directed where it belongs.",img:IMAGES.v8,specs:[{l:'Form',v:'MK-7 (Menaquinone-7)'},{l:'Dose',v:'100–200 mcg'},{l:'Half-Life',v:'72 hours'},{l:'Best For',v:'Bone & Cardiovascular Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin D3 1000IU',tagline:'The foundational immunity and bone vitamin — 1,000IU for daily maintenance.',desc:"An estimated one billion people worldwide are deficient in Vitamin D — a staggering public health issue with wide-ranging consequences for immune defence, mood regulation, bone density, and hormonal balance. This 1,000IU Vitamin D3 formula provides a gentle, daily maintenance dose appropriate for individuals maintaining adequate levels who want to ensure they never fall into deficiency. As cholecalciferol — the same form your skin produces in response to sunlight — it is significantly more effective at raising serum 25(OH)D levels than the D2 form used in many older supplements. Delivered in an oil-based softgel for optimal fat-soluble absorption.",img:IMAGES.v9,specs:[{l:'Dose',v:'1,000 IU'},{l:'Form',v:'Softgels (Oil-Based)'},{l:'Function',v:'Immune, Mood, Bones'},{l:'Best For',v:'Daily Maintenance'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin B3 (Niacin)',tagline:'Cellular energy, cholesterol balance, and DNA repair — niacin at its most effective.',desc:"Niacin, or Vitamin B3, operates at the very core of cellular metabolism as a precursor to NAD+ — the coenzyme involved in over 400 enzymatic reactions including energy production, DNA repair, and cell signalling. At therapeutic doses, niacin is the only supplement clinically proven to simultaneously raise HDL cholesterol and lower triglycerides. This flush-free formula uses inositol hexanicotinate to deliver the metabolic and cardiovascular benefits of niacin without the uncomfortable skin flushing that characterises standard niacin supplementation. For anyone focused on metabolic health, energy production, and long-term cardiovascular wellbeing.",img:IMAGES.v10,specs:[{l:'Form',v:'Inositol Hexanicotinate'},{l:'Dose',v:'500 mg'},{l:'Flush',v:'Flush-Free Formula'},{l:'Best For',v:'Energy & Cholesterol'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin B-2 (Riboflavin)',tagline:'Essential for energy metabolism, antioxidant recycling, and cellular respiration.',desc:'Riboflavin, or Vitamin B2, is a critical component of FAD and FMN — two coenzymes that are indispensable for the electron transport chain and therefore for the production of the vast majority of your body\'s ATP energy. Beyond energy metabolism, riboflavin plays a unique role in recycling glutathione, the body\'s most important antioxidant, back to its active form after it has neutralised free radicals. Deficiency impairs energy production, weakens antioxidant defence, and is associated with increased migraine frequency. Supplementing ensures optimal energy metabolism efficiency and antioxidant capacity at the cellular level.',img:IMAGES.v11,specs:[{l:'Nutrient',v:'Riboflavin (B2)'},{l:'Form',v:'Tablets'},{l:'Function',v:'Energy + Antioxidant Recycling'},{l:'Best For',v:'Energy & Cellular Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin B-6 (Pyridoxine)',tagline:'Neurotransmitter synthesis, hormone regulation, and immune function in one nutrient.',desc:"Vitamin B6 is involved in over 100 enzyme reactions in the body, but its most significant contributions are in the nervous system and immune regulation. As the essential co-factor for the synthesis of serotonin, dopamine, GABA, and norepinephrine, B6 directly influences mood, sleep quality, and stress response. It also plays a central role in homocysteine metabolism — elevated homocysteine is a major cardiovascular risk factor — and in the production of haemoglobin. This formula provides pyridoxine hydrochloride at a dose that maintains optimal plasma B6 for neurotransmitter synthesis and immune cell proliferation.",img:IMAGES.v12,specs:[{l:'Form',v:'Pyridoxine HCl'},{l:'Function',v:'Neurotransmitters + Immunity'},{l:'Best For',v:'Mood, Brain & Heart Health'},{l:'Dose',v:'Clinically Meaningful'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin D3 2000IU',tagline:'Optimal daily D3 dose — for immune defence, mood, and bone strength year-round.',desc:"2,000IU of Vitamin D3 represents the sweet spot for most adults seeking to maintain optimal 25(OH)D serum levels year-round, particularly for those with limited sun exposure. This mid-range dose is recommended by many nutritional medicine practitioners as the ideal daily maintenance supplementation — enough to sustain levels in the optimal 40–60 ng/mL range without approaching upper-limit concerns. Delivered as cholecalciferol in an oil-based softgel for superior absorption, this is the practical everyday D3 supplement for individuals who prioritise immune resilience, bone health, mood stability, and long-term wellbeing.",img:IMAGES.v13,specs:[{l:'Dose',v:'2,000 IU'},{l:'Form',v:'Softgels'},{l:'Function',v:'Immune, Mood, Bones'},{l:'Best For',v:'Everyday Maintenance'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin D3 + K2 Advanced',tagline:'High-potency D3 with K2 — for those who need more than everyday maintenance.',desc:'For individuals with confirmed Vitamin D deficiency, limited sun exposure, or higher physiological demands, standard low-dose D3 supplements are simply insufficient. This advanced formula pairs high-dose Vitamin D3 with Vitamin K2 MK-7 to ensure that the accelerated calcium absorption driven by high D3 intake is safely directed into bone tissue rather than soft tissue or arterial walls. Delivered in a lipid base for maximum fat-soluble absorption, this is the formula recommended for individuals looking to rapidly correct deficiency and sustain optimal levels for immune function, muscular performance, hormonal health, and cognitive clarity.',img:IMAGES.v14,specs:[{l:'D3 Dose',v:'High Potency'},{l:'K2 Form',v:'MK-7'},{l:'Absorption',v:'Lipid-Based Delivery'},{l:'Best For',v:'Deficiency Correction'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Vitamin K',tagline:'Bone mineralisation and blood coagulation — the essential fat-soluble foundation.',desc:'Vitamin K is a fat-soluble vitamin that exists in two biologically active forms: K1 (phylloquinone), which is concentrated in leafy green vegetables and primarily supports blood coagulation, and K2 (menaquinone), which is produced by gut bacteria and specialises in calcium metabolism and bone mineralisation. This supplement provides Vitamin K in a formula that supports healthy clotting factor activation, bone matrix protein function, and the prevention of arterial calcification. Particularly important for individuals on anticoagulant medications (consult your physician) and for older adults at risk of osteoporosis and cardiovascular disease.',img:IMAGES.v15,specs:[{l:'Form',v:'Vitamin K (K1 + K2)'},{l:'Solubility',v:'Fat-Soluble'},{l:'Function',v:'Bone + Blood Coagulation'},{l:'Best For',v:'Bone & Cardiovascular Health'}]},
+  {cat:'vitamins',catLabel:'Vitamins',name:'Niacin (Vitamin B3) High-Dose',tagline:'Therapeutic-strength niacin for serious cardiovascular and metabolic health goals.',desc:"For individuals seeking the full cardiovascular benefits of niacin beyond what standard B-complex supplements provide, this high-potency formula delivers niacin at a therapeutic dose level. Clinical trials have demonstrated niacin's ability to significantly raise HDL cholesterol — often called 'good' cholesterol — lower LDL particle count, reduce triglycerides, and improve overall lipid panel results. At this dose, niacin also powerfully supports NAD+ biosynthesis for cellular energy production, sirtuin activation for longevity pathways, and DNA repair mechanisms. Formulated for serious supplementers who understand the science.",img:IMAGES.v16,specs:[{l:'Dose',v:'High-Potency'},{l:'Form',v:'Extended Release Tablets'},{l:'Function',v:'Cholesterol + NAD+ Synthesis'},{l:'Best For',v:'Cardiovascular & Metabolic Health'}]},
+
+  /* ══ MINERALS ══ */
+  {cat:'minerals',catLabel:'Minerals',name:'Zinc 50MG',tagline:'Over 300 enzymatic reactions depend on zinc — make sure yours are running at full capacity.',desc:'Zinc is the most functionally diverse mineral in the human body, participating in over 300 enzymatic reactions and playing a critical structural role in hundreds more proteins. Its most clinically significant roles include immune cell maturation and activity, testosterone biosynthesis, wound healing, protein synthesis, and the maintenance of smell and taste perception. At 50mg per serving, this supplement addresses clinical insufficiency — particularly common in athletes who lose significant zinc through sweat — restoring the hormonal and immune function that optimal zinc status enables. Choose zinc gluconate or citrate for better gastrointestinal tolerability.',img:IMAGES.m1,specs:[{l:'Dose',v:'50 mg per serving'},{l:'Form',v:'Zinc Gluconate/Citrate'},{l:'Bioavailability',v:'High'},{l:'Best For',v:'Immunity & Hormones'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Calcium Magnesium Zinc D3',tagline:'Four essential nutrients, one comprehensive formula for bones, muscles, and immunity.',desc:'This four-in-one mineral and vitamin complex addresses four of the most commonly deficient essential nutrients in a single, convenient formulation. Calcium provides the primary structural material for bone and teeth mineralisation. Magnesium activates Vitamin D in the body and regulates calcium transport into bone cells. Zinc supports immune function and hormone production. Vitamin D3 orchestrates calcium absorption from the gut and its deposition into bone. Together, these four nutrients form an interconnected network of bone protection, immune support, and metabolic function. Comprehensive, evidence-based, and practical.',img:IMAGES.m2,specs:[{l:'Key Minerals',v:'Ca + Mg + Zn'},{l:'Added Vitamin',v:'D3 for Ca Absorption'},{l:'Form',v:'Tablets'},{l:'Best For',v:'Bone & Muscle Health'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Iron 65MG',tagline:'Correct deficiency, carry more oxygen, and train at the intensity you deserve.',desc:"Iron deficiency is the most prevalent nutritional deficiency on earth, and its effects on physical performance are dramatic and measurable. Haemoglobin — the protein that carries oxygen in red blood cells — is approximately 70% iron by content. When iron is depleted, oxygen delivery to working muscles falls, aerobic capacity plummets, and fatigue sets in at intensities that should feel manageable. This 65mg elemental iron supplement is designed for individuals with confirmed deficiency or high physiological demand — including endurance athletes, vegetarians, and women of childbearing age. Best absorbed when taken with Vitamin C on an empty stomach.",img:IMAGES.m3,specs:[{l:'Dose',v:'65 mg Elemental Iron'},{l:'Form',v:'Ferrous Bisglycinate'},{l:'Best Absorbed With',v:'Vitamin C'},{l:'Best For',v:'Anaemia & Endurance'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Magnesium',tagline:'Over 300 biochemical processes require magnesium — are you getting enough?',desc:"Magnesium is the fourth most abundant mineral in the human body and a required co-factor for over 300 enzymatic reactions — from ATP energy synthesis and muscle contraction to protein production and DNA replication. Despite its central importance, it is estimated that the majority of adults consume less than the recommended daily amount, leading to subclinical deficiency that manifests as muscle cramps, poor sleep quality, elevated stress response, headaches, and reduced exercise performance. This magnesium supplement restores optimal intracellular magnesium levels, supporting every system that depends on it — which is essentially all of them.",img:IMAGES.m4,specs:[{l:'Form',v:'Magnesium Citrate'},{l:'Dose',v:'250–500 mg'},{l:'Key Benefits',v:'Sleep, Muscle, Energy'},{l:'Best For',v:'Recovery & Sleep'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Magnesium Glycinate',tagline:'The gentlest, most absorbable magnesium — maximum benefit, zero digestive upset.',desc:'Magnesium Glycinate is the gold standard form of magnesium supplementation for individuals who require high-dose magnesium therapy or who have experienced the laxative effects commonly associated with magnesium oxide or citrate. By bonding magnesium to the amino acid glycine, this chelated complex is absorbed through a dedicated amino acid transport pathway in the intestine — independently of the standard magnesium absorption route — achieving significantly higher intracellular magnesium levels at the same dose. Glycine itself also has calming and sleep-promoting properties, making this the ideal evening supplement for stress reduction and deep, restorative sleep.',img:IMAGES.m5,specs:[{l:'Form',v:'Magnesium Glycinate (Chelated)'},{l:'Bioavailability',v:'Superior vs. Oxide'},{l:'GI Tolerance',v:'Excellent'},{l:'Best For',v:'Sleep & Anxiety'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Magnesium Glycinate + BioPerine',tagline:'Chelated magnesium supercharged with BioPerine for an additional 20% absorption boost.',desc:'This advanced formula takes the proven superiority of magnesium glycinate and enhances it further with the addition of BioPerine — a standardised black pepper extract containing 95% piperine. BioPerine inhibits the intestinal enzymes that break down many nutrients before they can be absorbed, effectively increasing the bioavailability of magnesium glycinate by approximately 20% compared to glycinate alone. For individuals dealing with significant magnesium deficiency, those on medications that deplete magnesium, or serious athletes with high daily magnesium requirements, this enhanced formula represents the most physiologically complete magnesium supplement available.',img:IMAGES.m6,specs:[{l:'Formula',v:'Glycinate + BioPerine'},{l:'BioPerine',v:'5 mg Piperine Extract'},{l:'Absorption Boost',v:'+20% vs. Glycinate Alone'},{l:'Best For',v:'Advanced Supplementers'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Calcium Citrate',tagline:'The most bioavailable form of calcium — no food required, no digestive compromise.',desc:"Calcium is the most abundant mineral in the human body, forming the structural foundation of bone and teeth while also serving as a critical signalling molecule in muscle contraction, nerve impulse transmission, and hormone secretion. Calcium citrate is widely considered the most bioavailable oral form of calcium — unlike calcium carbonate, it does not require stomach acid for dissolution and is therefore equally well absorbed with or without food. This is particularly important for older adults and individuals taking acid-reducing medications, who produce less stomach acid and struggle to absorb carbonate forms. Each serving provides 500mg of elemental calcium to support long-term bone density.",img:IMAGES.m7,specs:[{l:'Form',v:'Calcium Citrate'},{l:'Dose',v:'500 mg Elemental Calcium'},{l:'Absorption',v:'No Food Required'},{l:'Best For',v:'Bone Density'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Selenium 200MCG',tagline:'The master antioxidant mineral — thyroid protection and glutathione activation.',desc:"Selenium is a trace mineral with a disproportionately large impact on human health. It is the essential component of glutathione peroxidase — the body's most powerful antioxidant enzyme system — and of the iodothyronine deiodinases responsible for converting the thyroid's inactive T4 hormone into the metabolically active T3 form. Selenium deficiency is therefore simultaneously an antioxidant deficiency and a thyroid dysfunction risk factor. At 200mcg — the dose used in most clinical intervention studies — this selenium methionine supplement supports thyroid hormone conversion, immune function, male fertility, and protection against oxidative stress-related disease.",img:IMAGES.m8,specs:[{l:'Dose',v:'200 mcg'},{l:'Form',v:'Selenium Methionine'},{l:'Function',v:'Antioxidant + Thyroid'},{l:'Best For',v:'Thyroid & Immune Health'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Potassium 595MG',tagline:'The essential electrolyte for heart rhythm, blood pressure, and muscular function.',desc:"Potassium is the primary intracellular cation in the human body — meaning it is the most abundant mineral inside your cells — and its concentration is maintained within narrow limits by the kidney as a fundamental requirement of cardiovascular and neuromuscular function. Potassium regulates the electrical potential across cell membranes that drives every heartbeat, every nerve impulse, and every muscle contraction. Adequate potassium intake is associated with significantly lower blood pressure, reduced cardiovascular disease risk, and protection against kidney stones. Athletes who sweat heavily can lose large amounts of potassium, making supplementation essential for sustained performance.",img:IMAGES.m9,specs:[{l:'Dose',v:'595 mg per serving'},{l:'Form',v:'Potassium Gluconate'},{l:'Function',v:'Electrolyte & Blood Pressure'},{l:'Best For',v:'Heart & Muscle Function'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Iron 27MG',tagline:'Gentle daily iron supplementation — maintain optimal haemoglobin without excess.',desc:'While high-dose iron therapy is appropriate for individuals with clinically confirmed iron deficiency anaemia, many people — particularly menstruating women and frequent blood donors — benefit most from a lower, consistent daily dose that maintains optimal iron stores without risking the gastrointestinal discomfort and oxidative concerns associated with high-dose iron supplementation. This 27mg elemental iron supplement provides a dose close to the tolerable upper intake level for daily use, supporting haemoglobin synthesis, cognitive function, and energy metabolism without over-saturating transferrin. Formulated as ferrous bisglycinate for superior absorption and gentleness on the digestive system.',img:IMAGES.m10,specs:[{l:'Dose',v:'27 mg Elemental Iron'},{l:'Form',v:'Ferrous Bisglycinate'},{l:'Tolerance',v:'Gentle on Digestion'},{l:'Best For',v:'Daily Iron Maintenance'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Calcium Magnesium Zinc',tagline:'Three critical minerals, one foundational formula for structural and metabolic health.',desc:"The combination of calcium, magnesium, and zinc addresses three of the most commonly inadequate minerals in the modern diet in a single, synergistic formula. Calcium provides the primary structural mineral for bone tissue. Magnesium is required for calcium transport into bone cells and for the activation of the enzymes that regulate bone turnover. Zinc supports osteoblast function — the cells responsible for building new bone — and contributes to the immune function and hormonal balance that indirectly governs bone health. This trio works together in proportions that balance absorption and minimise the competition between calcium and magnesium that can occur at very high individual doses.",img:IMAGES.m11,specs:[{l:'Formula',v:'Calcium + Magnesium + Zinc'},{l:'Balance',v:'Absorption-Optimised Ratios'},{l:'Form',v:'Tablets'},{l:'Best For',v:'Bone & Metabolic Health'}]},
+  {cat:'minerals',catLabel:'Minerals',name:'Calcium Magnesium Zinc + D3',tagline:'The complete bone and immunity mineral stack — four essential nutrients, one formula.',desc:"This comprehensive four-nutrient formula represents the most complete mineral supplementation strategy for bone health available in a single product. By adding Vitamin D3 to the calcium, magnesium, and zinc base, this formula provides the hormonal signalling required to drive calcium into bone — a step that determines whether dietary and supplemental calcium actually mineralises bone or simply passes through the body. Without adequate D3, even the best calcium supplement is significantly less effective. Together, these four nutrients support bone mineral density, immune cell activity, muscle function, and the hormonal environment that maintains skeletal health across all life stages.",img:IMAGES.m12,specs:[{l:'Formula',v:'Calcium + Magnesium + Zinc + D3'},{l:'D3 Dose',v:'Bone-Supporting Level'},{l:'Form',v:'Tablets'},{l:'Best For',v:'Complete Bone & Immune Health'}]}
+];
+
+/* ── STATE ── */
+let currentView = 'home';
+let currentProductFilter = 'all';
+let currentPageData = [];
+let lastScrollY = 0;
+
+/* ── HELPERS ── */
+function getProducts(cat){ return cat === 'all' ? products : products.filter(p => p.cat === cat); }
+
+function buildCard(p, index, dataKey) {
+  return `
+  <div class="p-card reveal" onclick="openProductByIndex(window['${dataKey}'],${index})">
+    <div class="card-img">
+      <img src="${p.img}" loading="lazy" alt="${p.name}"
+           onerror="this.src='https://placehold.co/400x230/111/444?text=${encodeURIComponent(p.name)}'">
+      <div class="card-cat">${p.catLabel}</div>
+    </div>
+    <div class="card-body">
+      <h3>${p.name}</h3>
+      <p>${p.tagline}</p>
+      <div class="card-order">Order Now →</div>
+    </div>
+  </div>`;
+}
+
+function renderGrid(containerId, cat, limit) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  let list = getProducts(cat);
+  if (limit) list = list.slice(0, limit);
+  const key = 'grid_' + containerId;
+  window[key] = list;
+  el.innerHTML = list.map((p, i) => buildCard(p, i, key)).join('');
+  observeReveal();
+}
+
+function setActiveNav(id) {
+  document.querySelectorAll('nav a, .mobile-nav a').forEach(a => a.classList.remove('active'));
+  [id, 'm' + id].forEach(x => { const el = document.getElementById(x); if (el) el.classList.add('active'); });
+}
+
+function hideAll() {
+  ['homePage','productsPage','productPage'].forEach(id => document.getElementById(id).style.display = 'none');
+}
+
+/* ── NAVIGATION ── */
+function showHome() {
+  hideAll();
+  document.getElementById('homePage').style.display = 'block';
+  currentView = 'home';
+  setActiveNav('nav-home');
+  window.scrollTo(0, 0);
+}
+
+function showProductsPage(cat) {
+  hideAll();
+  currentView = 'products';
+  currentProductFilter = cat;
+  lastScrollY = window.scrollY;
+  document.getElementById('productsPage').style.display = 'block';
+
+  const titles = {all:'All <span>Products</span>',collagen:'Collagen <span>Collection</span>',sports:'Sports <span>Supplements</span>',vitamins:'Vitamins <span>Range</span>',minerals:'Minerals <span>Range</span>'};
+  const subs   = {all:'Browse our complete catalog of premium supplements',collagen:'Premium collagen for skin, joints & connective tissue',sports:'Performance nutrition for athletes and active individuals',vitamins:'Essential vitamins for daily health and vitality',minerals:'Core minerals including magnesium, zinc, calcium and iron'};
+  document.getElementById('productsPageTitle').innerHTML = titles[cat] || titles.all;
+  document.getElementById('productsPageSubtitle').textContent = subs[cat] || subs.all;
+
+  const filters = [{key:'all',label:'All'},{key:'collagen',label:'Collagen'},{key:'sports',label:'Sports'},{key:'vitamins',label:'Vitamins'},{key:'minerals',label:'Minerals'}];
+  document.getElementById('filterTabs').innerHTML = filters.map(f =>
+    `<button class="filter-tab ${f.key===cat?'active':''}" onclick="applyFilter('${f.key}',this)">${f.label}</button>`
+  ).join('');
+
+  renderGrid('productsGrid', cat);
+  setActiveNav(cat === 'all' ? 'nav-all' : 'nav-' + cat);
+  window.scrollTo(0, 0);
+}
+
+function applyFilter(cat, btn) {
+  currentProductFilter = cat;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const titles = {all:'All <span>Products</span>',collagen:'Collagen <span>Collection</span>',sports:'Sports <span>Supplements</span>',vitamins:'Vitamins <span>Range</span>',minerals:'Minerals <span>Range</span>'};
+  document.getElementById('productsPageTitle').innerHTML = titles[cat] || titles.all;
+  renderGrid('productsGrid', cat);
+}
+
+function openProductByIndex(data, index) {
+  const p = data[index];
+  if (!p) return;
+  currentPageData = data;
+  lastScrollY = window.scrollY;
+  hideAll();
+  document.getElementById('productPage').style.display = 'block';
+  document.getElementById('pCat').textContent     = p.catLabel;
+  document.getElementById('pTitle').textContent   = p.name;
+  document.getElementById('pTagline').textContent = p.tagline;
+  document.getElementById('pDesc').textContent    = p.desc;
+  const img = document.getElementById('pImg');
+  img.src = p.img;
+  img.onerror = function(){ this.src = 'https://placehold.co/360x360/111/444?text=' + encodeURIComponent(p.name); };
+  document.getElementById('pSpecs').innerHTML = (p.specs||[]).map(s => `<div class="spec-tag"><strong>${s.l}:</strong> ${s.v}</div>`).join('');
+  document.getElementById('orderBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hello, I\'m interested in ' + p.name + ' — Fitsom Essentials')}`;
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if (currentView === 'products') {
+    showProductsPage(currentProductFilter);
+    setTimeout(() => window.scrollTo(0, lastScrollY), 50);
+  } else {
+    showHome();
+    setTimeout(() => window.scrollTo(0, lastScrollY), 50);
+  }
+}
+
+/* ── MOBILE NAV ── */
+function toggleMobileNav() {
+  const nav = document.getElementById('mobileNav');
+  const btn = document.getElementById('hamburger');
+  const open = nav.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+/* ── SCROLL REVEAL ── */
+function observeReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el));
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── INIT ── */
+renderGrid('home-collagen', 'collagen', 4);
+renderGrid('home-sports',   'sports',   4);
+renderGrid('home-vitamins', 'vitamins', 4);
+renderGrid('home-minerals', 'minerals', 4);
+observeReveal();
+</script>
+</body>
+</html>
